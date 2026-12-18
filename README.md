@@ -45,25 +45,32 @@ das Template liest den Key aus einer Datei.
 
 ### Eigenes Modell einrichten (Beispiel DeutschlandGPT)
 
-1. Key-Datei auf dem Host anlegen. Sie enthaelt nur den Key, eine Zeile, ohne Anfuehrungszeichen
-   und ohne Zeilenumbruch am Ende:
+1. Volume-Ordner auf dem Host anlegen und dem Container-User geben (einmalig, vor dem
+   ersten Start; entfaellt, wenn schon unter "Start" erledigt):
 
    ```sh
-   mkdir -p data/home/.secrets
-   printf '%s' 'DEIN_KEY' > data/home/.secrets/deutschlandgpt-key
-   sudo chown -R 1000:1000 data/home/.secrets
-   chmod 600 data/home/.secrets/deutschlandgpt-key
+   mkdir -p data/home/.secrets data/work
+   sudo chown -R 1000:1000 data
+   ```
+
+2. Key-Datei anlegen. Sie enthaelt nur den Key, eine Zeile, ohne Anfuehrungszeichen und ohne
+   Zeilenumbruch am Ende:
+
+   ```sh
+   printf '%s' 'DEIN_KEY' | sudo tee data/home/.secrets/deutschlandgpt-key >/dev/null
+   sudo chown 1000:1000 data/home/.secrets/deutschlandgpt-key
+   sudo chmod 600 data/home/.secrets/deutschlandgpt-key
    ```
 
    Im Container liegt sie unter `/home/opencode/.secrets/deutschlandgpt-key`
    (`~/.secrets/...` in der Config). Ein falscher Pfad ergibt laut Doku einen leeren Key,
    keine Fehlermeldung.
 
-2. `data/work/opencode.jsonc` oeffnen: den Block `"providers"` und die Zeile `"model"`
+3. `data/work/opencode.jsonc` (entsteht beim ersten Start) oeffnen: den Block `"providers"` und die Zeile `"model"`
    einkommentieren, hinter der `$schema`-Zeile ein Komma setzen, Modell-IDs und `limit`
    anpassen und den nicht benoetigten Provider (OpenAI- oder Anthropic-kompatibel) loeschen.
    Immer `context` und `output` zusammen setzen.
-3. `docker compose restart`.
+4. `docker compose restart`.
 
 Existiert `data/work/opencode.jsonc` schon aus einem frueheren Start, wird sie nicht
 ueberschrieben. Zum Zuruecksetzen auf die aktuelle Vorlage Datei loeschen und neu starten.
