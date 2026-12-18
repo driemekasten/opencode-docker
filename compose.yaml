@@ -11,18 +11,12 @@ services:
       - "${OPENCODE_BIND:-127.0.0.1}:${OPENCODE_PORT:-4096}:4096"
     volumes:
       # Config, Login und Sessions von opencode (~/.config/opencode, ~/.local/share/opencode)
-      - ${OPENCODE_HOME_DIR:-opencode-home}:/home/opencode
+      - ${OPENCODE_HOME_DIR:-./data/home}:/home/opencode
       # Projekte / Arbeitsverzeichnis
-      - ${OPENCODE_WORK_DIR:-opencode-work}:/work
+      - ${OPENCODE_WORK_DIR:-./data/work}:/work
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -u opencode:$$OPENCODE_PASSWORD http://127.0.0.1:4096/api/info >/dev/null"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 20s
-
-# Standard: benannte Volumes (Rechte passen automatisch).
-# Fuer Host-Ordner in .env einen Pfad setzen, z. B. OPENCODE_WORK_DIR=./data/work
-volumes:
-  opencode-home:
-  opencode-work:

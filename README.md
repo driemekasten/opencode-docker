@@ -7,6 +7,7 @@ Laeuft als User `opencode` (UID/GID 1000), nicht als root.
 
 ```sh
 cp .env.example .env     # OPENCODE_PASSWORD setzen
+mkdir -p data/home data/work && sudo chown -R 1000:1000 data
 docker compose up -d
 ```
 
@@ -14,14 +15,16 @@ Aufruf: http://127.0.0.1:4096, Benutzer `opencode`, Passwort aus `.env`.
 
 ## Volumes
 
-| Container | Standard | Inhalt |
-|---|---|---|
-| `/home/opencode` | Volume `opencode-home` | Config, Login, Sessions von opencode |
-| `/work` | Volume `opencode-work` | Projekte / Arbeitsverzeichnis |
+Es werden ausschliesslich Bind-Mounts verwendet.
 
-Host-Ordner statt benannter Volumes: in `.env` `OPENCODE_HOME_DIR` bzw.
-`OPENCODE_WORK_DIR` auf einen Pfad setzen (`./data/...` oder absolut) und die Ordner
-auf UID/GID 1000 setzen: `sudo chown -R 1000:1000 ./data`.
+| Container | Host (Standard) | Inhalt |
+|---|---|---|
+| `/home/opencode` | `./data/home` | Config, Login, Sessions von opencode |
+| `/work` | `./data/work` | Projekte / Arbeitsverzeichnis |
+
+Pfade aenderbar in `.env` (`OPENCODE_HOME_DIR`, `OPENCODE_WORK_DIR`, relativ oder absolut).
+Die Host-Ordner muessen UID/GID 1000 gehoeren (`sudo chown -R 1000:1000 ./data`),
+sonst kann der Container-User nicht schreiben.
 
 ## Aufraeumen (manuell)
 
