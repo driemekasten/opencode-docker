@@ -3,26 +3,50 @@
 
   // Work-Config fuer /work und alle Projekte darunter.
   //
-  // TEMPLATE: eigenes Modell (OpenAI-kompatibler Endpunkt, z. B. Ollama, vLLM,
-  // LiteLLM). Zum Aktivieren: die Zeilen unten einkommentieren, oben hinter
-  // der "$schema"-Zeile ein Komma setzen und die Werte anpassen.
+  // TEMPLATE: eigenes Modell. Zum Aktivieren: den Block unten einkommentieren,
+  // oben hinter der "$schema"-Zeile ein Komma setzen, Werte anpassen und den
+  // nicht benoetigten Provider loeschen.
   //
   // Der API-Key steht NICHT in der Umgebung. Entweder in eine Datei legen
-  // (hier: /home/opencode/.secrets/mein-provider-key) oder ueber die Oberflaeche
-  // anmelden. Fuer Endpunkte ohne Key "apiKey" weglassen.
+  // (hier: /home/opencode/.secrets/<name>) oder ueber die Oberflaeche anmelden.
+  // Fuer Endpunkte ohne Key "apiKey" weglassen.
   //
   // "providers": {
-  //   "mein-provider": {
-  //     "name": "Mein Provider",
+  //
+  //   // A) OpenAI-kompatibel (Chat Completions), z. B. Ollama, vLLM, LiteLLM
+  //   //    Responses-API stattdessen: "@opencode/ai/providers/openai-compatible/responses"
+  //   "mein-openai": {
+  //     "name": "Mein OpenAI-kompatibler Provider",
   //     "package": "@opencode/ai/providers/openai-compatible",
   //     "settings": {
   //       "baseURL": "https://llm.example.com/v1",
-  //       "apiKey": "{file:~/.secrets/mein-provider-key}"
+  //       "apiKey": "{file:~/.secrets/mein-openai-key}"
   //     },
   //     "models": {
-  //       "mein-modell": { "name": "Mein Modell" }
+  //       "mein-modell": {
+  //         "name": "Mein Modell",
+  //         "limit": { "context": 32768, "input": 20480, "output": 12288 }
+  //       }
+  //     }
+  //   },
+  //
+  //   // B) Anthropic-kompatibel (Messages API)
+  //   "mein-anthropic": {
+  //     "name": "Mein Anthropic-kompatibler Provider",
+  //     "package": "@opencode/ai/providers/anthropic-compatible",
+  //     "settings": {
+  //       "baseURL": "https://llm.example.com/anthropic/v1",
+  //       "apiKey": "{file:~/.secrets/mein-anthropic-key}"
+  //     },
+  //     "models": {
+  //       "mein-claude-modell": {
+  //         "name": "Mein Claude-Modell",
+  //         "limit": { "context": 200000, "input": 190000, "output": 8192 }
+  //       }
   //     }
   //   }
   // },
-  // "model": "mein-provider/mein-modell"
+  //
+  // Standardmodell im Format <provider>/<modell>:
+  // "model": "mein-openai/mein-modell"
 }
