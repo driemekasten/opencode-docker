@@ -1,15 +1,11 @@
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://opencode.ai/config.json"
 
-  // Eingebaute OpenCode-Modelle (Provider "opencode") sind abgeschaltet.
-  "policies": [
-    { "action": "provider.use", "resource": "opencode", "effect": "deny" }
-  ]
-
-  // ---------------------------------------------------------------------------
+  // Work-Config fuer /work und alle Projekte darunter.
+  //
   // TEMPLATE: eigenes Modell (OpenAI-kompatibler Endpunkt, z. B. Ollama, vLLM,
-  // LiteLLM). Zum Aktivieren: die Zeilen unten einkommentieren, oben hinter der
-  // "policies"-Liste ein Komma setzen und Werte anpassen.
+  // LiteLLM). Zum Aktivieren: die Zeilen unten einkommentieren, oben hinter
+  // der "$schema"-Zeile ein Komma setzen und die Werte anpassen.
   //
   // Der API-Key steht NICHT in der Umgebung. Entweder in eine Datei legen
   // (hier: /home/opencode/.secrets/mein-provider-key) oder ueber die Oberflaeche
@@ -29,5 +25,4 @@
   //   }
   // },
   // "model": "mein-provider/mein-modell"
-  // ---------------------------------------------------------------------------
 }

@@ -18,8 +18,9 @@ RUN apt-get update \
 RUN npm install -g "@opencode/cli@${OPENCODE_VERSION}" \
  && npm cache clean --force
 
-# System-Config (Linux: /etc/opencode, ueberschreibt globale und Projekt-Config)
-COPY config/opencode.jsonc /etc/opencode/opencode.jsonc
+# Start-Configs (werden beim Containerstart angelegt, falls sie fehlen)
+COPY config/global.opencode.jsonc config/work.opencode.jsonc /usr/share/opencode-docker/
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 # Aufraeum-Script (laeuft nie automatisch, nur manuell aufrufen)
 COPY opencode-cleanup.sh /usr/local/bin/opencode-cleanup
@@ -37,5 +38,5 @@ WORKDIR /work
 
 EXPOSE 4096
 
-ENTRYPOINT ["opencode"]
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["serve", "--hostname", "0.0.0.0", "--port", "4096"]

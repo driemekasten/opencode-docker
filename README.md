@@ -28,15 +28,20 @@ sonst kann der Container-User nicht schreiben.
 
 ## Config
 
-`config/opencode.jsonc` wird als System-Config nach `/etc/opencode/opencode.jsonc`
-eingebunden (im Image als Standard enthalten, per Compose aus dem Repo ueberschrieben).
-Sie schaltet die eingebauten OpenCode-Modelle ab (`policies`, Provider `opencode`) und enthaelt
-ein auskommentiertes Template fuer ein eigenes Modell. Nach Aenderungen:
-`docker compose restart`.
+Beim Containerstart legt `docker-entrypoint.sh` zwei Start-Configs an, **falls noch keine
+`opencode.json`/`opencode.jsonc` im jeweiligen Ordner liegt**. Vorhandene Dateien werden nie
+ueberschrieben.
 
-Die System-Config hat laut Doku hoechste Prioritaet und ueberstimmt globale und
-Projekt-Config. API-Keys gehoeren weder in `.env` noch in die Container-Umgebung
-(es gibt kein `env_file`); das Template liest den Key aus einer Datei.
+| Datei im Container | Host (Standard) | Inhalt |
+|---|---|---|
+| `/home/opencode/.config/opencode/opencode.jsonc` (global) | `./data/home/.config/opencode/` | schaltet die eingebauten OpenCode-Modelle ab (`policies`, Provider `opencode`) |
+| `/work/opencode.jsonc` (work) | `./data/work/` | auskommentiertes Template fuer ein eigenes Modell |
+
+Die Vorlagen liegen in `config/`. Aenderungen an den Dateien unter `data/` gelten ab dem
+naechsten Start (`docker compose restart`).
+
+API-Keys gehoeren weder in `.env` noch in die Container-Umgebung (es gibt kein `env_file`);
+das Template liest den Key aus einer Datei.
 
 ## Aufraeumen (manuell)
 

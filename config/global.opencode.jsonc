@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Globale Config: eingebaute OpenCode-Modelle (Provider "opencode") abschalten.
+  "policies": [
+    { "action": "provider.use", "resource": "opencode", "effect": "deny" }
+  ]
+}
