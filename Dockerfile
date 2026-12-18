@@ -18,6 +18,9 @@ RUN apt-get update \
 RUN npm install -g "@opencode/cli@${OPENCODE_VERSION}" \
  && npm cache clean --force
 
+# Aufraeum-Script (laeuft nie automatisch, nur manuell aufrufen)
+COPY opencode-cleanup.sh /usr/local/bin/opencode-cleanup
+
 # Unprivilegierter User; /work = Projekte
 RUN groupadd --gid "${OPENCODE_GID}" opencode \
  && useradd --uid "${OPENCODE_UID}" --gid "${OPENCODE_GID}" \
