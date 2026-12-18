@@ -26,6 +26,18 @@ Pfade aenderbar in `.env` (`OPENCODE_HOME_DIR`, `OPENCODE_WORK_DIR`, relativ ode
 Die Host-Ordner muessen UID/GID 1000 gehoeren (`sudo chown -R 1000:1000 ./data`),
 sonst kann der Container-User nicht schreiben.
 
+## Config
+
+`config/opencode.jsonc` wird als System-Config nach `/etc/opencode/opencode.jsonc`
+eingebunden (im Image als Standard enthalten, per Compose aus dem Repo ueberschrieben).
+Sie schaltet die eingebauten OpenCode-Modelle ab (`policies`, Provider `opencode`) und enthaelt
+ein auskommentiertes Template fuer ein eigenes Modell. Nach Aenderungen:
+`docker compose restart`.
+
+Die System-Config hat laut Doku hoechste Prioritaet und ueberstimmt globale und
+Projekt-Config. API-Keys gehoeren weder in `.env` noch in die Container-Umgebung
+(es gibt kein `env_file`); das Template liest den Key aus einer Datei.
+
 ## Aufraeumen (manuell)
 
 Im Image liegt `opencode-cleanup`. Es laeuft nie automatisch. Es loescht die

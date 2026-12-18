@@ -18,6 +18,9 @@ RUN apt-get update \
 RUN npm install -g "@opencode/cli@${OPENCODE_VERSION}" \
  && npm cache clean --force
 
+# System-Config (Linux: /etc/opencode, ueberschreibt globale und Projekt-Config)
+COPY config/opencode.jsonc /etc/opencode/opencode.jsonc
+
 # Aufraeum-Script (laeuft nie automatisch, nur manuell aufrufen)
 COPY opencode-cleanup.sh /usr/local/bin/opencode-cleanup
 

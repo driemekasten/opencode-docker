@@ -4,7 +4,7 @@ services:
     build: .
     container_name: opencode
     restart: unless-stopped
-    env_file: .env
+    # Bewusst kein env_file: nur das Passwort gelangt in den Container, keine API-Keys
     environment:
       OPENCODE_PASSWORD: ${OPENCODE_PASSWORD:?OPENCODE_PASSWORD in .env setzen}
     ports:
@@ -14,6 +14,8 @@ services:
       - ${OPENCODE_HOME_DIR:-./data/home}:/home/opencode
       # Projekte / Arbeitsverzeichnis
       - ${OPENCODE_WORK_DIR:-./data/work}:/work
+      # System-Config (hoechste Prioritaet), im Repo editierbar; ueberschreibt die im Image
+      - ./config/opencode.jsonc:/etc/opencode/opencode.jsonc:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -u opencode:$$OPENCODE_PASSWORD http://127.0.0.1:4096/api/info >/dev/null"]
       interval: 30s
