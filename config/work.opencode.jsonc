@@ -5,7 +5,8 @@
   //
   // TEMPLATE: eigenes Modell. Zum Aktivieren: den Block unten einkommentieren,
   // oben hinter der "$schema"-Zeile ein Komma setzen, Werte anpassen und den
-  // nicht benoetigten Provider loeschen.
+  // nicht benoetigten Provider loeschen. Die Zeile "model" setzt das
+  // Standardmodell im Format <provider>/<modell>.
   //
   // Der API-Key steht NICHT in der Umgebung. Entweder in eine Datei legen
   // (hier: /home/opencode/.secrets/<name>) oder ueber die Oberflaeche anmelden.
@@ -46,7 +47,5 @@
   //     }
   //   }
   // },
-  //
-  // Standardmodell im Format <provider>/<modell>:
   // "model": "mein-openai/mein-modell"
 }
