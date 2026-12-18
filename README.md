@@ -43,6 +43,31 @@ naechsten Start (`docker compose restart`).
 API-Keys gehoeren weder in `.env` noch in die Container-Umgebung (es gibt kein `env_file`);
 das Template liest den Key aus einer Datei.
 
+### Eigenes Modell einrichten (Beispiel DeutschlandGPT)
+
+1. Key-Datei auf dem Host anlegen. Sie enthaelt nur den Key, eine Zeile, ohne Anfuehrungszeichen
+   und ohne Zeilenumbruch am Ende:
+
+   ```sh
+   mkdir -p data/home/.secrets
+   printf '%s' 'DEIN_KEY' > data/home/.secrets/deutschlandgpt-key
+   sudo chown -R 1000:1000 data/home/.secrets
+   chmod 600 data/home/.secrets/deutschlandgpt-key
+   ```
+
+   Im Container liegt sie unter `/home/opencode/.secrets/deutschlandgpt-key`
+   (`~/.secrets/...` in der Config). Ein falscher Pfad ergibt laut Doku einen leeren Key,
+   keine Fehlermeldung.
+
+2. `data/work/opencode.jsonc` oeffnen: den Block `"providers"` und die Zeile `"model"`
+   einkommentieren, hinter der `$schema`-Zeile ein Komma setzen, Modell-IDs und `limit`
+   anpassen und den nicht benoetigten Provider (OpenAI- oder Anthropic-kompatibel) loeschen.
+   Immer `context` und `output` zusammen setzen.
+3. `docker compose restart`.
+
+Existiert `data/work/opencode.jsonc` schon aus einem frueheren Start, wird sie nicht
+ueberschrieben. Zum Zuruecksetzen auf die aktuelle Vorlage Datei loeschen und neu starten.
+
 ## Aufraeumen (manuell)
 
 Im Image liegt `opencode-cleanup`. Es laeuft nie automatisch. Es loescht die
