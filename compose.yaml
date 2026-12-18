@@ -1,0 +1,22 @@
+services:
+  opencode:
+    image: ghcr.io/driemekasten/opencode-docker:latest
+    build: .
+    container_name: opencode
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      OPENCODE_PASSWORD: ${OPENCODE_PASSWORD:?OPENCODE_PASSWORD in .env setzen}
+    ports:
+      - "${OPENCODE_BIND:-127.0.0.1}:${OPENCODE_PORT:-4096}:4096"
+    volumes:
+      # Config, Login und Sessions von opencode (~/.config/opencode, ~/.local/share/opencode)
+      - ${OPENCODE_ROOT_DIR:-./data/root}:/root
+      # Projekte / Arbeitsverzeichnis
+      - ${OPENCODE_HOME_DIR:-./data/home}:/home
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -u opencode:$$OPENCODE_PASSWORD http://127.0.0.1:4096/api/info >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
