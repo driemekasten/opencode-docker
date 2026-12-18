@@ -7,6 +7,7 @@
   // oben hinter der "$schema"-Zeile ein Komma setzen, Werte anpassen und den
   // nicht benoetigten Provider loeschen. Die Zeile "model" setzt das
   // Standardmodell im Format <provider>/<modell>.
+  // Die Modell-IDs ("mein-modell", "mein-claude-modell") durch die echten IDs des Anbieters ersetzen.
   //
   // Der API-Key steht NICHT in der Umgebung. Entweder in eine Datei legen
   // (hier: /home/opencode/.secrets/<name>) oder ueber die Oberflaeche anmelden.
@@ -14,14 +15,14 @@
   //
   // "providers": {
   //
-  //   // A) OpenAI-kompatibel (Chat Completions), z. B. Ollama, vLLM, LiteLLM
+  //   // A) OpenAI-kompatibel (Chat Completions), hier mit DeutschlandGPT; auch fuer Ollama, vLLM, LiteLLM
   //   //    Responses-API stattdessen: "@opencode/ai/providers/openai-compatible/responses"
-  //   "mein-openai": {
-  //     "name": "Mein OpenAI-kompatibler Provider",
+  //   "deutschlandgpt": {
+  //     "name": "DeutschlandGPT (OpenAI-kompatibel)",
   //     "package": "@opencode/ai/providers/openai-compatible",
   //     "settings": {
-  //       "baseURL": "https://llm.example.com/v1",
-  //       "apiKey": "{file:~/.secrets/mein-openai-key}"
+  //       "baseURL": "https://api.deutschlandgpt.de/v2",
+  //       "apiKey": "{file:~/.secrets/deutschlandgpt-key}"
   //     },
   //     "models": {
   //       "mein-modell": {
@@ -31,13 +32,13 @@
   //     }
   //   },
   //
-  //   // B) Anthropic-kompatibel (Messages API)
-  //   "mein-anthropic": {
-  //     "name": "Mein Anthropic-kompatibler Provider",
+  //   // B) Anthropic-kompatibel (Messages API), hier mit DeutschlandGPT
+  //   "deutschlandgpt-anthropic": {
+  //     "name": "DeutschlandGPT (Anthropic-kompatibel)",
   //     "package": "@opencode/ai/providers/anthropic-compatible",
   //     "settings": {
-  //       "baseURL": "https://llm.example.com/anthropic/v1",
-  //       "apiKey": "{file:~/.secrets/mein-anthropic-key}"
+  //       "baseURL": "https://api.deutschlandgpt.de/anthropic",
+  //       "apiKey": "{file:~/.secrets/deutschlandgpt-key}"
   //     },
   //     "models": {
   //       "mein-claude-modell": {
@@ -47,5 +48,5 @@
   //     }
   //   }
   // },
-  // "model": "mein-openai/mein-modell"
+  // "model": "deutschlandgpt/mein-modell"
 }
