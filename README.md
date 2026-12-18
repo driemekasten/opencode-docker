@@ -1,6 +1,7 @@
 # opencode-docker
 
 opencode als Container (Debian 13 "trixie"), Weboberflaeche per `opencode serve`.
+Laeuft als User `opencode` (UID/GID 1000), nicht als root.
 
 ## Start
 
@@ -13,18 +14,20 @@ Aufruf: http://127.0.0.1:4096, Benutzer `opencode`, Passwort aus `.env`.
 
 ## Volumes
 
-| Container | Host (Standard) | Inhalt |
+| Container | Standard | Inhalt |
 |---|---|---|
-| `/root` | `./data/root` | Config, Login, Sessions von opencode |
-| `/home` | `./data/home` | Projekte / Arbeitsverzeichnis |
+| `/home/opencode` | Volume `opencode-home` | Config, Login, Sessions von opencode |
+| `/work` | Volume `opencode-work` | Projekte / Arbeitsverzeichnis |
 
-Pfade lassen sich in `.env` aendern (`OPENCODE_ROOT_DIR`, `OPENCODE_HOME_DIR`).
+Host-Ordner statt benannter Volumes: in `.env` `OPENCODE_HOME_DIR` bzw.
+`OPENCODE_WORK_DIR` auf einen Pfad setzen (`./data/...` oder absolut) und die Ordner
+auf UID/GID 1000 setzen: `sudo chown -R 1000:1000 ./data`.
 
 ## Image
 
 Das GitHub-Actions-Workflow baut das Image und schreibt es nach
 `ghcr.io/driemekasten/opencode-docker` (`latest` und Versions-Tag). Lokal bauen:
-`docker compose build`.
+`docker compose build`. Andere UID/GID: `--build-arg OPENCODE_UID=... --build-arg OPENCODE_GID=...`.
 
 ## Lizenz
 
